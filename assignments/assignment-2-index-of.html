@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 2 · Index Of Element</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="page">
+    <a class="crumbs" href="../index.html">← Back to assignments</a>
+
+    <div class="card">
+      <header class="hero" style="margin-bottom: 0;">
+        <div>
+          <p class="badge">Assignment 2</p>
+          <h1>Index Of Element</h1>
+          <p>Return the first index where a value is found, or -1 if missing.</p>
+        </div>
+      </header>
+    </div>
+
+    <section class="detail">
+      <div class="card">
+        <h2>Problem</h2>
+        <p>
+          Implement a function that scans an array and returns the index of the first occurrence
+          of a target value. If the value does not exist in the array, return <code>-1</code>.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Solution (JavaScript)</h2>
+        <pre class="code">function indexOfElement(arr, value) {
+  for (let i = 0; i &lt; arr.length; i++) {
+    if (arr[i] === value) {
+      return i;
+    }
+  }
+
+  return -1;
+}</pre>
+      </div>
+
+      <div class="card">
+        <h2>Try it</h2>
+        <form class="runner" id="index-of-form">
+          <label for="values">Array items (comma separated)</label>
+          <input id="values" name="values" placeholder="e.g. a, b, c, d" />
+
+          <label for="target">Target value</label>
+          <input id="target" name="target" placeholder="e.g. c" />
+
+          <button type="submit">Run</button>
+          <div class="result" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="../script.js"></script>
+  <script>
+    function indexOfElement(arr, value) {
+      for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === value) {
+          return i;
+        }
+      }
+      return -1;
+    }
+
+    const form = document.getElementById("index-of-form");
+    const valuesInput = document.getElementById("values");
+    const targetInput = document.getElementById("target");
+    const resultNode = form?.querySelector(".result");
+
+    if (form && valuesInput && targetInput && resultNode) {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const array = parseList(valuesInput.value, { autoType: true });
+        const target = targetInput.value || "";
+        const result = indexOfElement(array, autoTypeValue(target));
+        resultNode.textContent = String(result);
+      });
+    }
+
+    function autoTypeValue(raw) {
+      const maybeNumber = Number(raw);
+      return Number.isNaN(maybeNumber) ? raw : maybeNumber;
+    }
+  </script>
+</body>
+</html>
+

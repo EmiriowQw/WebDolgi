@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 5 · Reverse Array</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="page">
+    <a class="crumbs" href="../index.html">← Back to assignments</a>
+
+    <div class="card">
+      <header class="hero" style="margin-bottom: 0;">
+        <div>
+          <p class="badge">Assignment 5</p>
+          <h1>Reverse Array</h1>
+          <p>Return a new array with the elements in reverse order.</p>
+        </div>
+      </header>
+    </div>
+
+    <section class="detail">
+      <div class="card">
+        <h2>Problem</h2>
+        <p>
+          Build a function that reads the array from the last item to the first and produces
+          a new array in that reversed order.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Solution (JavaScript)</h2>
+        <pre class="code">function reverseArray(arr) {
+  let reversed = [];
+
+  for (let i = arr.length - 1; i &gt;= 0; i--) {
+    reversed.push(arr[i]);
+  }
+
+  return reversed;
+}</pre>
+      </div>
+
+      <div class="card">
+        <h2>Try it</h2>
+        <form class="runner" id="reverse-form">
+          <label for="values">Values (comma separated)</label>
+          <input id="values" name="values" placeholder="e.g. 1, 2, 3 or a, b, c" />
+          <button type="submit">Run</button>
+          <div class="result" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="../script.js"></script>
+  <script>
+    function reverseArray(arr) {
+      let reversed = [];
+      for (let i = arr.length - 1; i >= 0; i--) {
+        reversed.push(arr[i]);
+      }
+      return reversed;
+    }
+
+    attachRunner({
+      formId: "reverse-form",
+      inputSelector: "#values",
+      onRun: (value) => reverseArray(parseList(value, { autoType: true })),
+    });
+  </script>
+</body>
+</html>
+

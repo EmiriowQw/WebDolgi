@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 4 · Positive Numbers</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="page">
+    <a class="crumbs" href="../index.html">← Back to assignments</a>
+
+    <div class="card">
+      <header class="hero" style="margin-bottom: 0;">
+        <div>
+          <p class="badge">Assignment 4</p>
+          <h1>Positive Numbers</h1>
+          <p>Collect all numbers greater than zero into a new array.</p>
+        </div>
+      </header>
+    </div>
+
+    <section class="detail">
+      <div class="card">
+        <h2>Problem</h2>
+        <p>
+          Build a function that returns a new array containing only the positive numbers
+          from the input list. Zero and negative values should be excluded.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Solution (JavaScript)</h2>
+        <pre class="code">function getPositiveNumbers(numbers) {
+  let positive = [];
+
+  for (let i = 0; i &lt; numbers.length; i++) {
+    if (numbers[i] > 0) {
+      positive.push(numbers[i]);
+    }
+  }
+
+  return positive;
+}</pre>
+      </div>
+
+      <div class="card">
+        <h2>Try it</h2>
+        <form class="runner" id="positive-form">
+          <label for="numbers">Numbers (comma separated)</label>
+          <input id="numbers" name="numbers" placeholder="e.g. -3, 0, 2, 5, -1" />
+          <button type="submit">Run</button>
+          <div class="result" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="../script.js"></script>
+  <script>
+    function getPositiveNumbers(numbers) {
+      let positive = [];
+      for (let i = 0; i < numbers.length; i++) {
+        if (numbers[i] > 0) {
+          positive.push(numbers[i]);
+        }
+      }
+      return positive;
+    }
+
+    attachRunner({
+      formId: "positive-form",
+      inputSelector: "#numbers",
+      onRun: (value) => getPositiveNumbers(parseList(value, { numbersOnly: true })),
+    });
+  </script>
+</body>
+</html>
+

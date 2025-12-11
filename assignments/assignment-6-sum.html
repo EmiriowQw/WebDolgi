@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 6 · Sum Array</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="page">
+    <a class="crumbs" href="../index.html">← Back to assignments</a>
+
+    <div class="card">
+      <header class="hero" style="margin-bottom: 0;">
+        <div>
+          <p class="badge">Assignment 6</p>
+          <h1>Sum Array</h1>
+          <p>Add every numeric entry and return the total.</p>
+        </div>
+      </header>
+    </div>
+
+    <section class="detail">
+      <div class="card">
+        <h2>Problem</h2>
+        <p>
+          Loop over the array, add each numeric value to an accumulator, and return the final sum.
+          An empty array should return <code>0</code>.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Solution (JavaScript)</h2>
+        <pre class="code">function sumArray(numbers) {
+  let sum = 0;
+
+  for (let i = 0; i &lt; numbers.length; i++) {
+    sum = sum + numbers[i];
+  }
+
+  return sum;
+}</pre>
+      </div>
+
+      <div class="card">
+        <h2>Try it</h2>
+        <form class="runner" id="sum-form">
+          <label for="numbers">Numbers (comma separated)</label>
+          <input id="numbers" name="numbers" placeholder="e.g. 1, 2, 3, 4" />
+          <button type="submit">Run</button>
+          <div class="result" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="../script.js"></script>
+  <script>
+    function sumArray(numbers) {
+      let sum = 0;
+      for (let i = 0; i < numbers.length; i++) {
+        sum = sum + numbers[i];
+      }
+      return sum;
+    }
+
+    attachRunner({
+      formId: "sum-form",
+      inputSelector: "#numbers",
+      onRun: (value) => sumArray(parseList(value, { numbersOnly: true })),
+    });
+  </script>
+</body>
+</html>
+

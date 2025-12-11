@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 7 · Unique Values</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="page">
+    <a class="crumbs" href="../index.html">← Back to assignments</a>
+
+    <div class="card">
+      <header class="hero" style="margin-bottom: 0;">
+        <div>
+          <p class="badge">Assignment 7</p>
+          <h1>Unique Values</h1>
+          <p>Return a new array that strips out duplicate items.</p>
+        </div>
+      </header>
+    </div>
+
+    <section class="detail">
+      <div class="card">
+        <h2>Problem</h2>
+        <p>
+          Traverse the array and push each element into a new array only if it has not appeared before.
+          The result should preserve the first occurrence order of every unique value.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Solution (JavaScript)</h2>
+        <pre class="code">function uniqueValues(arr) {
+  let unique = [];
+
+  for (let i = 0; i &lt; arr.length; i++) {
+    let found = false;
+
+    for (let j = 0; j &lt; unique.length; j++) {
+      if (unique[j] === arr[i]) {
+        found = true;
+        break;
+      }
+    }
+
+    if (!found) {
+      unique.push(arr[i]);
+    }
+  }
+
+  return unique;
+}</pre>
+      </div>
+
+      <div class="card">
+        <h2>Try it</h2>
+        <form class="runner" id="unique-form">
+          <label for="values">Values (comma separated)</label>
+          <input id="values" name="values" placeholder="e.g. 1, 2, 2, 3, 1" />
+          <button type="submit">Run</button>
+          <div class="result" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="../script.js"></script>
+  <script>
+    function uniqueValues(arr) {
+      let unique = [];
+      for (let i = 0; i < arr.length; i++) {
+        let found = false;
+        for (let j = 0; j < unique.length; j++) {
+          if (unique[j] === arr[i]) {
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
+          unique.push(arr[i]);
+        }
+      }
+      return unique;
+    }
+
+    attachRunner({
+      formId: "unique-form",
+      inputSelector: "#values",
+      onRun: (value) => uniqueValues(parseList(value, { autoType: true })),
+    });
+  </script>
+</body>
+</html>
+

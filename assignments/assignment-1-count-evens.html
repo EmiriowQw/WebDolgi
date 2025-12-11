@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 1 · Count Even Numbers</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="page">
+    <a class="crumbs" href="../index.html">← Back to assignments</a>
+
+    <div class="card">
+      <header class="hero" style="margin-bottom: 0;">
+        <div>
+          <p class="badge">Assignment 1</p>
+          <h1>Count Even Numbers</h1>
+          <p>Iterate over an array and return how many entries are divisible by 2.</p>
+        </div>
+      </header>
+    </div>
+
+    <section class="detail">
+      <div class="card">
+        <h2>Problem</h2>
+        <p>
+          Write a function that accepts an array of numbers and returns the number of even values
+          (numbers where <code>value % 2 === 0</code>).
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Solution (JavaScript)</h2>
+        <pre class="code">function countEvens(numbers) {
+  let count = 0;
+
+  for (let i = 0; i &lt; numbers.length; i++) {
+    if (numbers[i] % 2 === 0) {
+      count = count + 1;
+    }
+  }
+
+  return count;
+}</pre>
+      </div>
+
+      <div class="card">
+        <h2>Try it</h2>
+        <form class="runner" id="count-even-form">
+          <label for="numbers">Numbers (comma separated)</label>
+          <input id="numbers" name="numbers" placeholder="e.g. 1, 2, 3, 4, 6" />
+          <button type="submit">Run</button>
+          <div class="result" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="../script.js"></script>
+  <script>
+    function countEvens(numbers) {
+      let count = 0;
+      for (let i = 0; i < numbers.length; i++) {
+        if (numbers[i] % 2 === 0) {
+          count = count + 1;
+        }
+      }
+      return count;
+    }
+
+    attachRunner({
+      formId: "count-even-form",
+      inputSelector: "#numbers",
+      onRun: (value) => countEvens(parseList(value, { numbersOnly: true })),
+    });
+  </script>
+</body>
+</html>
+
